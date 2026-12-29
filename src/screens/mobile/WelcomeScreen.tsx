@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   SafeAreaView,
   Image,
@@ -11,6 +10,7 @@ import {
   TouchableOpacity,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { NkomoLogo } from '../../components/common/NkomoLogo';
 import { Button } from '../../components/common/Button';
@@ -35,9 +35,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.backgroundBlob1} pointerEvents="none" />
-      <View style={styles.backgroundBlob2} pointerEvents="none" />
-
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
@@ -105,7 +102,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 size="md"
                 fullWidth
                 onPress={() => setShowSignInModal(true)}
-                textStyle={{ color: colors.primary, fontWeight: '700' }}
+                textStyle={{ color: colors.primary, fontWeight: '500' }}
               />
 
               <TouchableOpacity
@@ -123,7 +120,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
         <View style={styles.footer}>
           <Text style={styles.footerText}>
-            Better mental health. A brighter you 🌱
+            Better mental health, a brighter you
           </Text>
         </View>
       </ScrollView>
@@ -217,24 +214,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  backgroundBlob1: {
-    position: 'absolute',
-    top: -120,
-    right: -120,
-    width: 360,
-    height: 360,
-    borderRadius: 180,
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
-  },
-  backgroundBlob2: {
-    position: 'absolute',
-    bottom: -80,
-    left: -120,
-    width: 320,
-    height: 320,
-    borderRadius: 160,
-    backgroundColor: 'rgba(15, 76, 58, 0.08)',
-  },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
@@ -298,18 +277,18 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: colors.mintLight,
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
+    paddingVertical: 8,
+    borderRadius: 16,
     marginBottom: 16,
   },
   trustBadgeText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   heroTitle: {
     fontSize: 32,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     textAlign: 'center',
     lineHeight: 40,
@@ -346,7 +325,7 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: 'rgba(15, 76, 58, 0.1)',
@@ -411,8 +390,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     backgroundColor: '#FFFFFF',
-    borderRadius: 28,
-    padding: 26,
+    borderRadius: 20,
+    padding: 24,
     ...shadows.lg,
   },
   modalHeader: {
@@ -423,7 +402,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
   },
   modalCloseBtn: {
@@ -441,17 +420,18 @@ const styles = StyleSheet.create({
   },
   inputLabel: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
     marginBottom: 6,
   },
   input: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     backgroundColor: '#F6F9F7',
     borderWidth: 1,
     borderColor: '#DCE6DF',
-    borderRadius: 14,
+    borderRadius: 10,
     paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingVertical: 12,
     fontSize: 14,
     color: colors.textPrimary,
   },

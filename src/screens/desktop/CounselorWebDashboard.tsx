@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -10,11 +9,14 @@ import {
   Switch,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { NkomoLogo } from '../../components/common/NkomoLogo';
 import { MetricCard } from '../../components/counselor/MetricCard';
 import { AppointmentRow } from '../../components/counselor/AppointmentRow';
 import { Button } from '../../components/common/Button';
+import { BottomTabBar } from '../../components/common/BottomTabBar';
+import { MobileTopBar } from '../../components/common/MobileTopBar';
 import { ChatScreen } from '../mobile/ChatScreen';
 import { SessionSummaryScreen } from '../mobile/SessionSummaryScreen';
 import { useApp } from '../../context/AppContext';
@@ -224,7 +226,7 @@ export const CounselorWebDashboard: React.FC = () => {
               <View key={client.id} style={styles.clientRowCard}>
                 <Image source={{ uri: client.avatarUrl }} style={styles.clientAvatarLg} />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 15, fontWeight: '700', color: colors.textPrimary }}>
+                  <Text style={{ fontSize: 15, fontWeight: '500', color: colors.textPrimary }}>
                     {client.name}
                   </Text>
                   <Text style={{ fontSize: 12, color: colors.textSecondary, marginTop: 2 }}>
@@ -375,13 +377,16 @@ export const CounselorWebDashboard: React.FC = () => {
                 style={{ width: 74, height: 74, borderRadius: 37, borderWidth: 3, borderColor: colors.mint }}
               />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 20, fontWeight: '800', color: colors.textPrimary }}>
+                <Text style={{ fontSize: 20, fontWeight: '600', color: colors.textPrimary }}>
                   {myCounselor.name}
                 </Text>
                 <Text style={{ fontSize: 13, color: colors.textSecondary }}>{myCounselor.role}</Text>
-                <Text style={{ fontSize: 13, color: colors.textEmerald, fontWeight: '700', marginTop: 4 }}>
-                  ★ {myCounselor.rating} ({myCounselor.reviewsCount} Reviews)
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>
+                  <Ionicons name="star" size={13} color="#F59E0B" />
+                  <Text style={{ fontSize: 13, color: colors.textEmerald, fontWeight: '500' }}>
+                    {myCounselor.rating} ({myCounselor.reviewsCount} reviews)
+                  </Text>
+                </View>
               </View>
             </View>
             <Text style={{ fontSize: 13, color: colors.textSecondary, lineHeight: 20 }}>
@@ -390,10 +395,10 @@ export const CounselorWebDashboard: React.FC = () => {
           </View>
 
           <View style={styles.appointmentsBlock}>
-            <Text style={{ fontSize: 14, fontWeight: '700', color: colors.textSecondary, marginBottom: 4 }}>
+            <Text style={{ fontSize: 14, fontWeight: '500', color: colors.textSecondary, marginBottom: 4 }}>
               This Month's Revenue
             </Text>
-            <Text style={{ fontSize: 32, fontWeight: '800', color: colors.primary, marginBottom: 8 }}>
+            <Text style={{ fontSize: 32, fontWeight: '600', color: colors.primary, marginBottom: 8 }}>
               ${revenue.toLocaleString()}.00
             </Text>
             <Text style={{ fontSize: 13, color: colors.textSecondary }}>
@@ -405,7 +410,7 @@ export const CounselorWebDashboard: React.FC = () => {
             <Text style={styles.sectionTitle}>Clinical AI & Security</Text>
             <View style={styles.switchRow}>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 14, fontWeight: '700', color: colors.textPrimary }}>
+                <Text style={{ fontSize: 14, fontWeight: '500', color: colors.textPrimary }}>
                   Auto-draft AI Session Summaries
                 </Text>
                 <Text style={{ fontSize: 12, color: colors.textSecondary }}>
@@ -418,9 +423,12 @@ export const CounselorWebDashboard: React.FC = () => {
                 trackColor={{ false: '#D1D5DB', true: colors.mint }}
               />
             </View>
-            <Text style={{ fontSize: 12, color: colors.textEmerald, fontWeight: '600', marginVertical: 12 }}>
-              ✓ End-to-End Encrypted Portal Active
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginVertical: 12 }}>
+              <Feather name="shield" size={13} color={colors.textEmerald} />
+              <Text style={{ fontSize: 12, color: colors.textEmerald, fontWeight: '600' }}>
+                End-to-end encrypted portal active
+              </Text>
+            </View>
             <Button title="Sign Out" variant="outline" size="md" onPress={signOut} />
           </View>
         </ScrollView>
@@ -440,10 +448,10 @@ export const CounselorWebDashboard: React.FC = () => {
               <Text style={styles.counselorBadgeText}>Counselor Portal</Text>
             </View>
             <Text style={[styles.welcomeTitle, !isWide && { fontSize: 22 }]}>
-              Welcome back, {myCounselor.name} 👋
+              Today's schedule
             </Text>
             <Text style={styles.welcomeSub}>
-              You have {todayCount} active sessions scheduled for today
+              {myCounselor.name}, you have {todayCount} active sessions scheduled for today
               {pendingCount > 0 ? ` (${pendingCount} pending confirmation)` : ''}.
             </Text>
           </View>
@@ -472,7 +480,7 @@ export const CounselorWebDashboard: React.FC = () => {
 
         {showNotifs && (
           <View style={styles.notifDrawer}>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: colors.primary, marginBottom: 4 }}>
+            <Text style={{ fontSize: 13, fontWeight: '500', color: colors.primary, marginBottom: 4 }}>
               Practice Alerts
             </Text>
             <Text style={{ fontSize: 12, color: colors.textSecondary }}>
@@ -631,39 +639,21 @@ export const CounselorWebDashboard: React.FC = () => {
           </View>
         </View>
       ) : (
-        <View style={styles.mobileHeader}>
-          <NkomoLogo size="sm" variant="dark" />
-          <TouchableOpacity onPress={() => handleNavChange('profile')} style={styles.mobileUserPill}>
-            <Image source={{ uri: myCounselor.avatarUrl }} style={styles.mobileAvatar} />
-            <Text style={styles.mobileUserName}>Dr. Mensah</Text>
-          </TouchableOpacity>
-        </View>
+        <MobileTopBar
+          avatarUrl={myCounselor.avatarUrl}
+          name="Dr. Mensah"
+          onPressProfile={() => handleNavChange('profile')}
+        />
       )}
 
       <View style={styles.workspace}>{renderMainBody()}</View>
 
       {!isWide && (
-        <View style={styles.bottomNav}>
-          {navItems.map((item) => {
-            const isActive = activeNav === item.id;
-            return (
-              <TouchableOpacity
-                key={item.id}
-                onPress={() => handleNavChange(item.id)}
-                style={styles.bottomTab}
-              >
-                <Feather
-                  name={item.icon}
-                  size={18}
-                  color={isActive ? colors.primary : '#9CA3AF'}
-                />
-                <Text style={[styles.bottomTabLabel, isActive && styles.bottomTabLabelActive]}>
-                  {item.shortLabel}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+        <BottomTabBar
+          items={navItems.map((item) => ({ id: item.id, label: item.shortLabel, icon: item.icon }))}
+          activeId={activeNav}
+          onChange={(id) => handleNavChange(id as CounselorNavTab)}
+        />
       )}
     </View>
   );
@@ -714,7 +704,7 @@ const styles = StyleSheet.create({
   },
   navTextActive: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   counselorFooter: {
     flexDirection: 'row',
@@ -733,7 +723,7 @@ const styles = StyleSheet.create({
   },
   counselorName: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   counselorRole: {
@@ -746,61 +736,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#F3F4F6',
   },
-  mobileHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(15, 76, 58, 0.08)',
-  },
-  mobileUserPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.primaryGhost,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 18,
-  },
-  mobileAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-  },
-  mobileUserName: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.primary,
-  },
   workspace: {
     flex: 1,
-  },
-  bottomNav: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 9,
-    borderTopWidth: 1,
-    borderTopColor: '#E5ECE7',
-  },
-  bottomTab: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  bottomTabLabel: {
-    fontSize: 10,
-    color: '#9CA3AF',
-    marginTop: 3,
-    fontWeight: '600',
-  },
-  bottomTabLabelActive: {
-    color: colors.primary,
-    fontWeight: '700',
   },
   mainArea: {
     flex: 1,
@@ -830,12 +767,12 @@ const styles = StyleSheet.create({
   },
   counselorBadgeText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   welcomeTitle: {
     fontSize: 26,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     letterSpacing: -0.5,
   },
@@ -862,7 +799,7 @@ const styles = StyleSheet.create({
   },
   aiNotesText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   bellBtn: {
@@ -921,12 +858,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   seeAllText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   appointmentsList: {
@@ -958,7 +895,7 @@ const styles = StyleSheet.create({
   },
   calloutTitle: {
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
   },
   calloutSub: {
@@ -975,7 +912,7 @@ const styles = StyleSheet.create({
   },
   joinBtnText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: '#FFFFFF',
   },
   messagesBlock: {
@@ -1016,12 +953,12 @@ const styles = StyleSheet.create({
   },
   clientRowName: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   messageTime: {
     fontSize: 10,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   messageSnippet: {
@@ -1081,6 +1018,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(15, 76, 58, 0.1)',
   },
   searchInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     fontSize: 14,
     color: colors.textPrimary,
@@ -1109,7 +1047,7 @@ const styles = StyleSheet.create({
   },
   filterTabTextActive: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   clientRowCard: {
     flexDirection: 'row',

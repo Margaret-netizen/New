@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   TextInput,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { Button } from '../../components/common/Button';
-import { Feather, Ionicons } from '@expo/vector-icons';
+import { Feather } from '@expo/vector-icons';
 import { useApp } from '../../context/AppContext';
 
 interface SessionSummaryScreenProps {
@@ -131,7 +131,7 @@ export const SessionSummaryScreen: React.FC<SessionSummaryScreenProps> = ({
       >
         <View style={styles.innerWrap}>
           <View style={styles.aiBadge}>
-            <Ionicons name="sparkles" size={14} color={colors.primary} />
+            <Feather name="file-text" size={14} color={colors.primary} />
             <Text style={styles.aiBadgeText}>
               AI-assisted summary • Editable & saved securely
             </Text>
@@ -230,12 +230,12 @@ const styles = StyleSheet.create({
   },
   backText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   headerTitle: {
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   scroll: {
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   },
   aiBadgeText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   sectionCard: {
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     marginBottom: 12,
   },
@@ -306,6 +306,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mint,
   },
   bulletInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     fontSize: 13,
     color: colors.textPrimary,
@@ -320,6 +321,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   addInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
@@ -339,6 +341,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   notesInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     backgroundColor: '#F7FAF8',
     borderWidth: 1,
     borderColor: '#DCE5DF',
@@ -371,7 +374,7 @@ const styles = StyleSheet.create({
   },
   toastText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   bottomBar: {

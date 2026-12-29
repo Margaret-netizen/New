@@ -1,5 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
+import { Text } from '../common/AppText';
 import { colors } from '../../theme/colors';
 import { Appointment } from '../../types';
 import { Badge } from '../common/Badge';
@@ -135,7 +141,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   dateText: {
@@ -166,7 +172,7 @@ const styles = StyleSheet.create({
   },
   fallbackText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   nameGroup: {
@@ -174,7 +180,7 @@ const styles = StyleSheet.create({
   },
   clientName: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   modeRow: {
@@ -203,7 +209,7 @@ const styles = StyleSheet.create({
   },
   joinMiniText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   actionsBar: {
@@ -225,7 +231,7 @@ const styles = StyleSheet.create({
   },
   confirmBtnText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: '#FFFFFF',
   },
   secondaryBtn: {
@@ -239,7 +245,7 @@ const styles = StyleSheet.create({
   },
   secondaryBtnText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   cancelBtn: {
@@ -253,7 +259,7 @@ const styles = StyleSheet.create({
   },
   cancelBtnText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.danger,
   },
 });

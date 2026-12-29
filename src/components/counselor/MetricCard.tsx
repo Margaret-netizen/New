@@ -1,5 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import {
+  View,
+  StyleSheet,
+} from 'react-native';
+import { Text } from '../common/AppText';
 import { colors } from '../../theme/colors';
 
 interface MetricCardProps {
@@ -60,7 +64,7 @@ const styles = StyleSheet.create({
   },
   value: {
     fontSize: 24,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   subtext: {

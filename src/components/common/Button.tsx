@@ -1,13 +1,13 @@
 import React from 'react';
 import {
   TouchableOpacity,
-  Text,
   StyleSheet,
   ActivityIndicator,
   ViewStyle,
   TextStyle,
   View,
 } from 'react-native';
+import { Text } from './AppText';
 import { colors } from '../../theme/colors';
 
 interface ButtonProps {
@@ -75,11 +75,11 @@ export const Button: React.FC<ButtonProps> = ({
   const getPadding = () => {
     switch (size) {
       case 'sm':
-        return { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20 };
+        return { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 10 };
       case 'lg':
-        return { paddingVertical: 15, paddingHorizontal: 28, borderRadius: 30 };
+        return { paddingVertical: 16, paddingHorizontal: 28, borderRadius: 10 };
       default:
-        return { paddingVertical: 12, paddingHorizontal: 22, borderRadius: 25 };
+        return { paddingVertical: 12, paddingHorizontal: 20, borderRadius: 10 };
     }
   };
 

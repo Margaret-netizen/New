@@ -1,7 +1,14 @@
-import React, { useEffect } from 'react';
-import { View, StyleSheet, SafeAreaView, Platform, ImageBackground } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import {
+  useFonts,
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { AppProvider, useApp } from './src/context/AppContext';
+import { colors } from './src/theme/colors';
 
 // Auth & Onboarding Screens
 import { WelcomeScreen } from './src/screens/mobile/WelcomeScreen';
@@ -84,63 +91,32 @@ const MainNavigator: React.FC = () => {
 };
 
 export default function App() {
-  // Inject Google Fonts on Web
-  useEffect(() => {
-    if (Platform.OS === 'web' && typeof document !== 'undefined') {
-      const fontId = 'google-fonts-nkomo-theme';
-      if (!document.getElementById(fontId)) {
-        const link = document.createElement('link');
-        link.id = fontId;
-        link.rel = 'stylesheet';
-        link.href =
-          'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
-        document.head.appendChild(link);
+  const [fontsLoaded] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+  });
 
-        const style = document.createElement('style');
-        style.id = 'nkomo-global-font-style';
-        style.textContent = `
-          html, body, input, textarea, button, select {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          }
-          [class*="css-text-"]:not([class*="r-fontFamily-"]):not([style*="font-family"]) {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          }
-        `;
-        document.head.appendChild(style);
-      }
-    }
-  }, []);
+  if (!fontsLoaded) {
+    return <View style={[styles.appRoot, { backgroundColor: colors.background }]} />;
+  }
 
   return (
     <AppProvider>
-      <ImageBackground
-        source={{
-          uri: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1600&auto=format&fit=crop&q=80',
-        }}
-        style={styles.globalBackground}
-      >
-        <View
-          style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(245, 247, 245, 0.72)' }]}
-          pointerEvents="none"
-        />
-        <SafeAreaView style={styles.appRoot}>
-          <StatusBar style="dark" />
-          <View style={styles.body}>
-            <MainNavigator />
-          </View>
-        </SafeAreaView>
-      </ImageBackground>
+      <SafeAreaView style={styles.appRoot}>
+        <StatusBar style="dark" />
+        <View style={styles.body}>
+          <MainNavigator />
+        </View>
+      </SafeAreaView>
     </AppProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  globalBackground: {
-    flex: 1,
-  },
   appRoot: {
     flex: 1,
-    backgroundColor: 'transparent',
+    backgroundColor: colors.background,
   },
   body: {
     flex: 1,

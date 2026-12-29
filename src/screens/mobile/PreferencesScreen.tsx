@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   SafeAreaView,
   Modal,
   ScrollView,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors } from '../../theme/colors';
 import { UserPreferences } from '../../types';
 import { Button } from '../../components/common/Button';
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   },
   stepBadge: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textSecondary,
   },
   scrollContent: {
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
     marginBottom: 6,
     letterSpacing: -0.4,
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   sheetOption: {
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   sheetOptionTextSelected: {
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
 });

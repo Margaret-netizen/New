@@ -1,5 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import {
+  View,
+  StyleSheet,
+} from 'react-native';
+import { Text } from './AppText';
 import { colors } from '../../theme/colors';
 
 interface NkomoLogoProps {
@@ -115,7 +119,7 @@ const styles = StyleSheet.create({
     opacity: 0.95,
   },
   logoText: {
-    fontWeight: '800',
+    fontWeight: '600',
     letterSpacing: -0.5,
   },
 });

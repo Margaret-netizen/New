@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   Modal,
   StyleSheet,
   TouchableOpacity,
   Animated,
   Platform,
 } from 'react-native';
+import { Text } from '../common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { Feather } from '@expo/vector-icons';
 
@@ -125,7 +125,7 @@ export const BreathingModal: React.FC<BreathingModalProps> = ({ visible, onClose
           </View>
 
           <TouchableOpacity onPress={onClose} style={styles.doneBtn}>
-            <Text style={styles.doneBtnText}>I Feel Calmer ✨</Text>
+            <Text style={styles.doneBtnText}>I feel calmer</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -173,12 +173,12 @@ const styles = StyleSheet.create({
   },
   headerBadgeText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   title: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     marginBottom: 6,
     textAlign: 'center',
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 2,
     borderColor: colors.mint,
-    ...shadows.glow,
+    ...shadows.md,
   },
   innerPulse: {
     width: 114,
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   phaseText: {
     color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
     marginBottom: 2,
     textAlign: 'center',
   },
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     paddingVertical: 14,
     paddingHorizontal: 28,
-    borderRadius: 24,
+    borderRadius: 10,
     width: '100%',
     alignItems: 'center',
     ...shadows.md,
@@ -253,6 +253,6 @@ const styles = StyleSheet.create({
   doneBtnText: {
     color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
   },
 });

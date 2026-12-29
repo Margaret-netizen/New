@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -11,12 +10,15 @@ import {
   Switch,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { NkomoLogo } from '../../components/common/NkomoLogo';
 import { MoodTracker } from '../../components/client/MoodTracker';
 import { BreathingModal } from '../../components/client/BreathingModal';
 import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
+import { BottomTabBar } from '../../components/common/BottomTabBar';
+import { MobileTopBar } from '../../components/common/MobileTopBar';
 import { RecommendedScreen } from '../mobile/RecommendedScreen';
 import { CounselorProfileScreen } from '../mobile/CounselorProfileScreen';
 import { ChatScreen } from '../mobile/ChatScreen';
@@ -24,8 +26,7 @@ import { SessionSummaryScreen } from '../mobile/SessionSummaryScreen';
 import { useApp } from '../../context/AppContext';
 import { Appointment, ClientNavTab, Counselor, SessionMode } from '../../types';
 import { SUPPORT_TOPICS } from '../../data/mockData';
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+import { Feather } from '@expo/vector-icons';
 
 export const ClientWebDashboard: React.FC = () => {
   const { width } = useWindowDimensions();
@@ -389,9 +390,12 @@ export const ClientWebDashboard: React.FC = () => {
                 }}
               />
               {profileSaved && (
-                <Text style={{ fontSize: 12, color: colors.textEmerald, fontWeight: '700' }}>
-                  ✓ Profile updated
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Feather name="check" size={13} color={colors.textEmerald} />
+                  <Text style={{ fontSize: 12, color: colors.textEmerald, fontWeight: '500' }}>
+                    Profile updated
+                  </Text>
+                </View>
               )}
             </View>
           </View>
@@ -408,7 +412,7 @@ export const ClientWebDashboard: React.FC = () => {
               </TouchableOpacity>
             </View>
 
-            <Text style={styles.prefSubLabel}>Selected Topics</Text>
+            <Text style={styles.prefSubLabel}>Selected topics</Text>
             <View style={styles.chipsWrap}>
               {selectedTopicLabels.map((lbl) => (
                 <Badge key={lbl} label={lbl} variant="sage" size="sm" />
@@ -451,7 +455,7 @@ export const ClientWebDashboard: React.FC = () => {
 
           <View style={styles.tabCard}>
             <Text style={styles.blockTitle}>Help & Crisis Support</Text>
-            <Text style={{ fontSize: 13, color: colors.danger, fontWeight: '700', marginBottom: 8 }}>
+            <Text style={{ fontSize: 13, color: colors.danger, fontWeight: '500', marginBottom: 8 }}>
               If you are in immediate crisis, please call emergency services or 988.
             </Text>
             <Text style={{ fontSize: 13, color: colors.textSecondary, marginBottom: 16 }}>
@@ -474,10 +478,10 @@ export const ClientWebDashboard: React.FC = () => {
         <View style={styles.header}>
           <View style={{ flex: 1 }}>
             <Text style={[styles.greetingTitle, !isWide && { fontSize: 23 }]}>
-              Hello, {firstName} 👋
+              Today
             </Text>
             <Text style={styles.greetingSubtitle}>
-              Take care of your mind. You matter.
+              {firstName}, take care of your mind. You matter.
             </Text>
           </View>
 
@@ -495,9 +499,11 @@ export const ClientWebDashboard: React.FC = () => {
             >
               <Feather name="search" size={18} color={colors.textSecondary} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleNavChange('profile')}>
-              <Image source={{ uri: user?.avatarUrl }} style={styles.avatarImg} />
-            </TouchableOpacity>
+            {isWide && (
+              <TouchableOpacity onPress={() => handleNavChange('profile')}>
+                <Image source={{ uri: user?.avatarUrl }} style={styles.avatarImg} />
+              </TouchableOpacity>
+            )}
           </View>
         </View>
 
@@ -510,23 +516,24 @@ export const ClientWebDashboard: React.FC = () => {
               </TouchableOpacity>
             </View>
             {nextAppointment ? (
-              <Text style={styles.notifItem}>
-                📅 Upcoming {nextAppointment.mode} session with {nextAppointment.counselorName} ({nextAppointment.date} at {nextAppointment.time}).
-              </Text>
+              <View style={styles.notifItemRow}>
+                <Feather name="calendar" size={14} color={colors.textSecondary} />
+                <Text style={styles.notifItem}>
+                  Upcoming {nextAppointment.mode} session with {nextAppointment.counselorName} ({nextAppointment.date} at {nextAppointment.time}).
+                </Text>
+              </View>
             ) : (
-              <Text style={styles.notifItem}>🌿 You have no pending alerts right now.</Text>
+              <View style={styles.notifItemRow}>
+                <Feather name="check-circle" size={14} color={colors.textSecondary} />
+                <Text style={styles.notifItem}>You have no pending alerts right now.</Text>
+              </View>
             )}
           </View>
         )}
 
         {/* Next Session & Mood Tracker */}
         <View style={styles.topCardsRow}>
-          <LinearGradient
-            colors={['#ffffff', '#eaf5f0']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.nextSessionCard}
-          >
+          <View style={styles.nextSessionCard}>
             <View style={styles.cardHeaderRow}>
               <Text style={styles.cardSectionLabel}>Next session</Text>
               <View style={styles.livePill}>
@@ -587,7 +594,7 @@ export const ClientWebDashboard: React.FC = () => {
                 </TouchableOpacity>
               </>
             )}
-          </LinearGradient>
+          </View>
 
           <View style={styles.moodTrackerWrap}>
             <MoodTracker />
@@ -651,16 +658,11 @@ export const ClientWebDashboard: React.FC = () => {
             </View>
           </View>
 
-          <LinearGradient
-            colors={['#ffffff', '#f0fdf4']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.resourceCard}
-          >
+          <View style={styles.resourceCard}>
             <View style={styles.resourceTop}>
               <Text style={styles.blockTitle}>Recommended for you</Text>
               <View style={styles.leafIconBadge}>
-                <MaterialCommunityIcons name="spa-outline" size={18} color={colors.primary} />
+                <Feather name="feather" size={18} color={colors.primary} />
               </View>
             </View>
 
@@ -690,7 +692,7 @@ export const ClientWebDashboard: React.FC = () => {
                 "You don't have to carry it all by yourself. Small moments of gentleness matter."
               </Text>
             </View>
-          </LinearGradient>
+          </View>
         </View>
       </ScrollView>
     );
@@ -740,13 +742,11 @@ export const ClientWebDashboard: React.FC = () => {
         </View>
       ) : (
         /* Compact Mobile Header */
-        <View style={styles.mobileHeader}>
-          <NkomoLogo size="sm" variant="dark" />
-          <TouchableOpacity onPress={() => handleNavChange('profile')} style={styles.mobileUserPill}>
-            <Image source={{ uri: user?.avatarUrl }} style={styles.mobileAvatar} />
-            <Text style={styles.mobileUserName}>{firstName}</Text>
-          </TouchableOpacity>
-        </View>
+        <MobileTopBar
+          avatarUrl={user?.avatarUrl}
+          name={firstName}
+          onPressProfile={() => handleNavChange('profile')}
+        />
       )}
 
       {/* Main Content */}
@@ -754,27 +754,11 @@ export const ClientWebDashboard: React.FC = () => {
 
       {/* Compact Bottom Navigation */}
       {!isWide && (
-        <View style={styles.bottomNav}>
-          {navItems.map((item) => {
-            const isActive = activeNav === item.id;
-            return (
-              <TouchableOpacity
-                key={item.id}
-                onPress={() => handleNavChange(item.id)}
-                style={styles.bottomTab}
-              >
-                <Feather
-                  name={item.icon}
-                  size={19}
-                  color={isActive ? colors.primary : '#9CA3AF'}
-                />
-                <Text style={[styles.bottomTabLabel, isActive && styles.bottomTabLabelActive]}>
-                  {item.shortLabel}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+        <BottomTabBar
+          items={navItems.map((item) => ({ id: item.id, label: item.shortLabel, icon: item.icon }))}
+          activeId={activeNav}
+          onChange={(id) => handleNavChange(id as ClientNavTab)}
+        />
       )}
 
       {/* Breathing Modal */}
@@ -811,12 +795,12 @@ export const ClientWebDashboard: React.FC = () => {
               </View>
             </View>
 
-            <Text style={styles.prefSubLabel}>Recent Mood Entries</Text>
+            <Text style={styles.prefSubLabel}>Recent mood entries</Text>
             <View style={{ gap: 8, marginBottom: 18 }}>
               {moods.slice(0, 4).map((m, i) => (
                 <View key={m.id || i} style={styles.progressMoodRow}>
                   <Text style={{ fontSize: 18 }}>{m.emoji}</Text>
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: colors.textPrimary, flex: 1 }}>
+                  <Text style={{ fontSize: 13, fontWeight: '500', color: colors.textPrimary, flex: 1 }}>
                     {m.label}
                   </Text>
                   <Text style={{ fontSize: 11, color: colors.textMuted }}>{m.date}</Text>
@@ -950,7 +934,7 @@ const styles = StyleSheet.create({
   },
   navTextActive: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   sidebarFooter: {
     flexDirection: 'row',
@@ -969,7 +953,7 @@ const styles = StyleSheet.create({
   },
   userName: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   userPlan: {
@@ -982,61 +966,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#F3F4F6',
   },
-  mobileHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    backgroundColor: 'rgba(255,255,255,0.92)',
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(15, 76, 58, 0.08)',
-  },
-  mobileUserPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.primaryGhost,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 18,
-  },
-  mobileAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-  },
-  mobileUserName: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.primary,
-  },
   workspace: {
     flex: 1,
-  },
-  bottomNav: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 9,
-    borderTopWidth: 1,
-    borderTopColor: '#E5ECE7',
-  },
-  bottomTab: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  bottomTabLabel: {
-    fontSize: 10,
-    color: '#9CA3AF',
-    marginTop: 3,
-    fontWeight: '600',
-  },
-  bottomTabLabelActive: {
-    color: colors.primary,
-    fontWeight: '700',
   },
   mainArea: {
     flex: 1,
@@ -1057,7 +988,7 @@ const styles = StyleSheet.create({
   },
   greetingTitle: {
     fontSize: 28,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     letterSpacing: -0.5,
   },
@@ -1104,7 +1035,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)',
+    borderColor: 'rgba(15, 76, 58, 0.08)',
     ...shadows.sm,
   },
   notifHeader: {
@@ -1115,10 +1046,16 @@ const styles = StyleSheet.create({
   },
   notifTitle: {
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
   },
+  notifItemRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
   notifItem: {
+    flex: 1,
     fontSize: 13,
     color: colors.textSecondary,
     lineHeight: 19,
@@ -1132,7 +1069,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 280,
     borderRadius: 24,
-    padding: 22,
+    padding: 24,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: 'rgba(15, 76, 58, 0.08)',
     justifyContent: 'space-between',
@@ -1146,7 +1084,7 @@ const styles = StyleSheet.create({
   },
   cardSectionLabel: {
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   livePill: {
@@ -1166,7 +1104,7 @@ const styles = StyleSheet.create({
   },
   liveText: {
     fontSize: 10,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   sessionCounselorRow: {
@@ -1184,7 +1122,7 @@ const styles = StyleSheet.create({
   },
   dateTimeText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   counselorNameText: {
@@ -1194,7 +1132,7 @@ const styles = StyleSheet.create({
   },
   modeTagText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
     marginTop: 3,
   },
@@ -1212,7 +1150,7 @@ const styles = StyleSheet.create({
   },
   viewDetailsText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   moodTrackerWrap: {
@@ -1236,7 +1174,7 @@ const styles = StyleSheet.create({
   },
   blockTitle: {
     fontSize: 17,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
     marginBottom: 14,
   },
@@ -1265,14 +1203,15 @@ const styles = StyleSheet.create({
   actionItemText: {
     flex: 1,
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   resourceCard: {
     flex: 1.2,
     minWidth: 290,
     borderRadius: 24,
-    padding: 22,
+    padding: 24,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: 'rgba(15, 76, 58, 0.08)',
     justifyContent: 'space-between',
@@ -1307,7 +1246,7 @@ const styles = StyleSheet.create({
   },
   resourceTitle: {
     fontSize: 15,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     marginBottom: 4,
   },
@@ -1324,7 +1263,7 @@ const styles = StyleSheet.create({
   },
   resourceMetaText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   startExerciseBtn: {
@@ -1334,7 +1273,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    ...shadows.glow,
+    ...shadows.md,
   },
   quoteCard: {
     marginTop: 16,
@@ -1422,7 +1361,7 @@ const styles = StyleSheet.create({
   },
   filterTabTextActive: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   tabCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.92)',
@@ -1434,7 +1373,7 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
     marginBottom: 4,
   },
@@ -1466,7 +1405,7 @@ const styles = StyleSheet.create({
   apptMeta: {
     fontSize: 12,
     color: colors.textEmerald,
-    fontWeight: '700',
+    fontWeight: '500',
     marginTop: 2,
   },
   apptNote: {
@@ -1495,7 +1434,7 @@ const styles = StyleSheet.create({
   primaryActionChipText: {
     color: '#FFFFFF',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   secondaryActionChip: {
     flexDirection: 'row',
@@ -1509,7 +1448,7 @@ const styles = StyleSheet.create({
   secondaryActionChipText: {
     color: colors.primary,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   dangerActionChip: {
     flexDirection: 'row',
@@ -1523,7 +1462,7 @@ const styles = StyleSheet.create({
   dangerActionChipText: {
     color: colors.danger,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   profileHeader: {
     flexDirection: 'row',
@@ -1540,7 +1479,7 @@ const styles = StyleSheet.create({
   },
   profileNameLg: {
     fontSize: 20,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   profileEmail: {
@@ -1550,7 +1489,7 @@ const styles = StyleSheet.create({
   profilePlan: {
     fontSize: 12,
     color: colors.textEmerald,
-    fontWeight: '700',
+    fontWeight: '500',
     marginTop: 3,
   },
   formGrid: {
@@ -1564,11 +1503,12 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textSecondary,
     marginBottom: 6,
   },
   input: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     backgroundColor: '#F6F9F7',
     borderWidth: 1,
     borderColor: '#DCE6DF',
@@ -1580,9 +1520,8 @@ const styles = StyleSheet.create({
   },
   prefSubLabel: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textMuted,
-    textTransform: 'uppercase',
     marginBottom: 8,
   },
   chipsWrap: {
@@ -1608,7 +1547,7 @@ const styles = StyleSheet.create({
   },
   switchTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   switchSub: {
@@ -1633,7 +1572,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 19,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
   },
   progressStatsRow: {
@@ -1650,7 +1589,7 @@ const styles = StyleSheet.create({
   },
   progressStatVal: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
   },
   progressStatLbl: {

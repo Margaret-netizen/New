@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -9,6 +8,7 @@ import {
   TextInput,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { Appointment, Counselor, SessionMode } from '../../types';
 import { Button } from '../../components/common/Button';
@@ -326,12 +326,12 @@ const styles = StyleSheet.create({
   },
   backLabel: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   rateChip: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
     backgroundColor: colors.mintLight,
     paddingHorizontal: 10,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   },
   heroName: {
     fontSize: 20,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
   },
   favBtn: {
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   },
   ratingScore: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   reviewsCount: {
@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
   },
   rateValue: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   rateSub: {
@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
     marginBottom: 12,
   },
@@ -492,12 +492,10 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textSecondary,
     marginTop: 12,
     marginBottom: 8,
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
   },
   pillRow: {
     flexDirection: 'row',
@@ -572,6 +570,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   noteInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     backgroundColor: '#F7FAF8',
     borderWidth: 1,
     borderColor: '#E2EBE5',
@@ -602,7 +601,7 @@ const styles = StyleSheet.create({
   },
   confirmedTitle: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     marginBottom: 8,
   },

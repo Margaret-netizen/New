@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
@@ -9,6 +8,7 @@ import {
   TextInput,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { Counselor } from '../../types';
 import { Badge } from '../../components/common/Badge';
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.primary,
     marginBottom: 4,
     letterSpacing: -0.4,
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   },
   prefsBtnText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   controlsWrap: {
@@ -321,6 +321,7 @@ const styles = StyleSheet.create({
     ...shadows.sm,
   },
   searchInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     fontSize: 14,
     color: colors.textPrimary,
@@ -348,7 +349,7 @@ const styles = StyleSheet.create({
   },
   filterChipTextActive: {
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   cardList: {
     gap: 14,
@@ -405,7 +406,7 @@ const styles = StyleSheet.create({
   },
   nameText: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   favBtn: {
@@ -425,7 +426,7 @@ const styles = StyleSheet.create({
   },
   ratingValue: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   reviewsCount: {
@@ -453,7 +454,7 @@ const styles = StyleSheet.create({
   },
   rateText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   viewProfileBtn: {
@@ -467,7 +468,7 @@ const styles = StyleSheet.create({
   },
   viewProfileText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   emptyCard: {
@@ -481,7 +482,7 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   emptySub: {
@@ -499,6 +500,6 @@ const styles = StyleSheet.create({
   resetBtnText: {
     color: '#FFFFFF',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
 });

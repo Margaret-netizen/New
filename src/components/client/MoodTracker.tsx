@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+} from 'react-native';
+import { Text } from '../common/AppText';
+import { Feather } from '@expo/vector-icons';
 import { colors, shadows } from '../../theme/colors';
 import { MoodLevel } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -84,7 +91,7 @@ export const MoodTracker: React.FC = () => {
                 numberOfLines={1}
                 style={[
                   styles.emojiLabel,
-                  isSelected && { color: colors.textPrimary, fontWeight: '700' },
+                  isSelected && { color: colors.textPrimary, fontWeight: '500' },
                 ]}
               >
                 {item.label}
@@ -115,7 +122,8 @@ export const MoodTracker: React.FC = () => {
 
       {loggedMessage && (
         <View style={styles.toast}>
-          <Text style={styles.toastText}>🌿 {loggedMessage}</Text>
+          <Feather name="check" size={13} color={colors.textEmerald} />
+          <Text style={styles.toastText}>{loggedMessage}</Text>
         </View>
       )}
 
@@ -157,7 +165,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 17,
-    fontWeight: '800',
+    fontWeight: '600',
     color: colors.textPrimary,
     marginBottom: 2,
   },
@@ -173,7 +181,7 @@ const styles = StyleSheet.create({
   },
   countText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textEmerald,
   },
   emojiRow: {
@@ -209,12 +217,13 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   noteInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     minWidth: 180,
     backgroundColor: '#F7FAF8',
     borderWidth: 1,
     borderColor: '#E1EAE4',
-    borderRadius: 18,
+    borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 9,
     fontSize: 13,
@@ -224,27 +233,30 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     paddingVertical: 10,
     paddingHorizontal: 20,
-    borderRadius: 20,
+    borderRadius: 10,
     ...shadows.sm,
   },
   logBtnText: {
     color: '#FFFFFF',
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   toast: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     marginTop: 12,
     backgroundColor: colors.mintLight,
     paddingVertical: 10,
     paddingHorizontal: 14,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)',
+    borderColor: 'rgba(15, 76, 58, 0.08)',
   },
   toastText: {
     fontSize: 12,
     color: colors.textEmerald,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   historyWrap: {
     marginTop: 14,
@@ -254,10 +266,8 @@ const styles = StyleSheet.create({
   },
   historyTitle: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
     marginBottom: 8,
   },
   historyRow: {
@@ -281,7 +291,7 @@ const styles = StyleSheet.create({
   },
   historyLabel: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   historyDate: {

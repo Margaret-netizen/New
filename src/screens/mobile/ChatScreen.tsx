@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect, type ElementRef } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   TextInput,
@@ -11,12 +10,13 @@ import {
   Platform,
   useWindowDimensions,
 } from 'react-native';
+import { Text } from '../../components/common/AppText';
 import { colors, shadows } from '../../theme/colors';
 import { ChatMessage, Counselor, SessionMode } from '../../types';
 import { INITIAL_CHAT_MESSAGES } from '../../data/mockData';
 import { api } from '../../services/api';
 import { useApp } from '../../context/AppContext';
-import { Feather, Ionicons } from '@expo/vector-icons';
+import { Feather } from '@expo/vector-icons';
 
 interface ChatScreenProps {
   counselor: Counselor;
@@ -367,7 +367,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
               !inputText.trim() && styles.sendBtnDisabled,
             ]}
           >
-            <Ionicons
+            <Feather
               name="arrow-up"
               size={18}
               color={inputText.trim() ? '#FFFFFF' : '#9CA3AF'}
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
   },
   headerName: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.textPrimary,
   },
   onlineBadge: {
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
   },
   summaryBtnText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
     color: colors.primary,
   },
   resetIconBtn: {
@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
   },
   callTitle: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '500',
     color: '#FFFFFF',
   },
   callSub: {
@@ -528,7 +528,7 @@ const styles = StyleSheet.create({
   endCallText: {
     color: '#FFFFFF',
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '500',
   },
   messagesContainer: {
     flex: 1,
@@ -660,6 +660,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   textInput: {
+    fontFamily: 'PlusJakartaSans_400Regular',
     flex: 1,
     backgroundColor: '#F3F4F6',
     borderRadius: 20,
